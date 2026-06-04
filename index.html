@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Altiva — Obras Aéreas</title>
+  <meta name="description" content="Altiva é um portfólio de obras aéreas com drone para empreendimentos residenciais, comerciais e loteamentos." />
+  <meta property="og:title" content="Altiva — Obras Aéreas" />
+  <meta property="og:description" content="Imagens aéreas para empreendimentos residenciais, comerciais e loteamentos." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=zodiak@400,700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2.2rem, 1.2rem + 3vw, 4.6rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-surface-offset: #f3f0ec; --color-border: #d4d1ca; --color-text: #28251d; --color-text-muted: #7a7974; --color-text-faint: #bab9b4; --color-text-inverse: #f9f8f4; --color-primary: #01696f; --color-primary-hover: #0c4e54; --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.08); --shadow-md: 0 8px 24px oklch(0.2 0.01 80 / 0.12); --radius-sm: 0.375rem; --radius-md: 0.75rem; --radius-lg: 1rem; --radius-xl: 1.5rem; --radius-full: 9999px; --content: 1180px; --font-display: 'Zodiak', Georgia, serif; --font-body: 'General Sans', 'Inter', sans-serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d; --color-surface-offset: #1d1c1a; --color-border: #393836; --color-text: #e3e0da; --color-text-muted: #aaa6a0; --color-text-faint: #6f6b66; --color-text-inverse: #171614; --color-primary: #4f98a3; --color-primary-hover: #66a9b2; --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.2); --shadow-md: 0 16px 40px oklch(0 0 0 / 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { min-height: 100dvh; background: var(--color-bg); color: var(--color-text); font: 400 var(--text-base)/1.6 var(--font-body); }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+    .container { width: min(calc(100% - 2rem), var(--content)); margin-inline: auto; }
+    .skip-link { position: absolute; left: 1rem; top: -3rem; background: var(--color-primary); color: var(--color-text-inverse); padding: .75rem 1rem; border-radius: var(--radius-full); z-index: 100; }
+    .skip-link:focus { top: 1rem; }
+    .header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: color-mix(in oklab, var(--color-bg) 84%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 5rem; }
+    .brand { display: flex; align-items: center; gap: var(--space-3); }
+    .brand-mark { width: 2.5rem; height: 2.5rem; color: var(--color-primary); }
+    .brand-text strong { display: block; font: 700 var(--text-lg)/1 var(--font-display); letter-spacing: -.03em; }
+    .brand-text span { display: block; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .18em; color: var(--color-text-muted); margin-top: .25rem; }
+    .nav { display: flex; align-items: center; gap: var(--space-5); }
+    .nav a { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .nav a:hover { color: var(--color-text); }
+    .theme-toggle { width: 2.75rem; height: 2.75rem; border-radius: var(--radius-full); border: 1px solid color-mix(in oklab, var(--color-border) 80%, transparent); display: grid; place-items: center; background: var(--color-surface); }
+    .hero { padding: clamp(4rem, 8vw, 8rem) 0 var(--space-16); }
+    .hero-grid { display: grid; gap: var(--space-8); align-items: end; }
+    .eyebrow { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .2em; color: var(--color-primary); margin-bottom: var(--space-4); }
+    h1 { font: 700 var(--text-2xl)/0.95 var(--font-display); letter-spacing: -.04em; max-width: 11ch; }
+    .hero-copy { max-width: 62ch; color: var(--color-text-muted); margin-top: var(--space-5); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.1rem; border-radius: var(--radius-full); font-size: var(--text-sm); }
+    .btn-primary { background: var(--color-primary); color: var(--color-text-inverse); }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-secondary { border: 1px solid color-mix(in oklab, var(--color-border) 80%, transparent); background: var(--color-surface); }
+    .hero-visual { position: relative; aspect-ratio: 16/10; border-radius: var(--radius-xl); overflow: hidden; background: linear-gradient(145deg, #252320 0%, #0e2a2f 100%); box-shadow: var(--shadow-md); border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent); }
+    .hero-visual::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 20%, color-mix(in oklab, var(--color-primary) 38%, transparent), transparent 28%), linear-gradient(to top, rgba(0,0,0,.45), transparent 50%); }
+    .hero-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-badge { position: absolute; left: 1rem; bottom: 1rem; background: color-mix(in oklab, var(--color-surface) 84%, transparent); border: 1px solid color-mix(in oklab, var(--color-border) 72%, transparent); border-radius: var(--radius-lg); padding: .9rem 1rem; backdrop-filter: blur(8px); }
+    .hero-badge strong { display: block; font-size: var(--text-sm); }
+    .hero-badge span { color: var(--color-text-muted); font-size: var(--text-xs); }
+    section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+    .section-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-8); max-width: 46rem; }
+    .section-head h2 { font: 700 var(--text-xl)/1.05 var(--font-display); letter-spacing: -.03em; }
+    .section-head p { color: var(--color-text-muted); }
+    .stats { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .stat { padding: var(--space-6); background: var(--color-surface); border-radius: var(--radius-lg); border: 1px solid color-mix(in oklab, var(--color-border) 74%, transparent); }
+    .stat strong { display: block; font: 700 clamp(1.6rem, 1rem + 1vw, 2.4rem)/1 var(--font-display); margin-bottom: .5rem; }
+    .stat span { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .categories { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .card { background: var(--color-surface); border-radius: var(--radius-xl); border: 1px solid color-mix(in oklab, var(--color-border) 74%, transparent); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .card-media { aspect-ratio: 4/3; position: relative; background: linear-gradient(160deg, #273235, #111614 75%); }
+    .card-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.42), transparent 55%); }
+    .card-media svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .card-body { padding: var(--space-6); }
+    .card-body h3 { font-size: var(--text-lg); margin-bottom: .5rem; }
+    .card-body p { color: var(--color-text-muted); }
+    .split { display: grid; gap: var(--space-6); }
+    .panel { background: var(--color-surface); border-radius: var(--radius-xl); border: 1px solid color-mix(in oklab, var(--color-border) 74%, transparent); padding: clamp(1.5rem, 3vw, 2rem); }
+    .list { display: grid; gap: var(--space-4); }
+    .list-item { padding-bottom: var(--space-4); border-bottom: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent); }
+    .list-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .list-item strong { display: block; margin-bottom: .4rem; }
+    .list-item span { color: var(--color-text-muted); }
+    .cta { background: linear-gradient(180deg, color-mix(in oklab, var(--color-surface) 85%, transparent), var(--color-surface-offset)); border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent); border-radius: calc(var(--radius-xl) + .25rem); padding: clamp(2rem, 5vw, 3rem); display: grid; gap: var(--space-5); }
+    .cta h2 { font: 700 var(--text-xl)/1.05 var(--font-display); max-width: 14ch; }
+    .cta p { color: var(--color-text-muted); max-width: 55ch; }
+    footer { padding: var(--space-10) 0 var(--space-12); color: var(--color-text-muted); }
+    .footer-grid { display: grid; gap: var(--space-6); border-top: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent); padding-top: var(--space-8); }
+    .footer-brand strong { display: block; color: var(--color-text); margin-bottom: .3rem; }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.05fr .95fr; }
+      .split { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1.2fr .8fr .8fr; }
+    }
+    @media (max-width: 760px) {
+      .nav a[href^="#"] { display: none; }
+      h1 { max-width: 12ch; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Altiva, início">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M10 46 32 10l22 36" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 46h24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M30 30h4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text"><strong>Altiva</strong><span>Obras Aéreas</span></span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#portfolio">Portfólio</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Processo</a>
+        <a href="#contato">Contato</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="topo">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Portfólio de imagem aérea para construção</p>
+          <h1>Altiva registra a escala e a evolução da obra vista do alto.</h1>
+          <p class="hero-copy">Filmagens e imagens aéreas para empreendimentos residenciais, comerciais e loteamentos. Um portfólio pensado para apresentar presença, implantação, avanço físico e impacto visual de cada projeto.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contato">Solicitar apresentação</a>
+            <a class="btn btn-secondary" href="#portfolio">Ver portfólio</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="500" fill="transparent"/>
+            <g opacity="0.7" stroke="#5ba5b1" stroke-width="2">
+              <path d="M90 350h620"/>
+              <path d="M130 395h540"/>
+              <path d="M190 300h420"/>
+              <path d="M230 250h340"/>
+            </g>
+            <g fill="#d7d3cb">
+              <rect x="150" y="230" width="80" height="120" rx="10"/>
+              <rect x="250" y="190" width="70" height="160" rx="10"/>
+              <rect x="340" y="150" width="90" height="200" rx="10"/>
+              <rect x="450" y="210" width="75" height="140" rx="10"/>
+              <rect x="545" y="250" width="95" height="100" rx="10"/>
+            </g>
+            <g stroke="#e7e3da" stroke-width="6" stroke-linecap="round">
+              <path d="M560 100c38 0 68 30 68 68"/>
+              <path d="M547 79c56 0 102 46 102 102" opacity="0.6"/>
+            </g>
+            <g transform="translate(510 70)">
+              <circle cx="44" cy="44" r="15" fill="#4f98a3"/>
+              <path d="M44 8v16M44 64v16M8 44h16M64 44h16" stroke="#e9f1f2" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="44" cy="44" r="34" stroke="#4f98a3" stroke-width="3" opacity="0.65"/>
+            </g>
+          </svg>
+          <div class="hero-badge">
+            <strong>Residenciais · Comerciais · Loteamentos</strong>
+            <span>Marca principal: Altiva</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="stats">
+          <article class="stat"><strong>3</strong><span>frentes principais de atuação</span></article>
+          <article class="stat"><strong>1</strong><span>marca curta e memorável para o mercado</span></article>
+          <article class="stat"><strong>100%</strong><span>foco em imagem aérea para obras</span></article>
+          <article class="stat"><strong>Visual</strong><span>posicionamento sóbrio e premium</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Portfólio</p>
+          <h2>Três contextos de obra, uma mesma leitura visual.</h2>
+          <p>O site já nasce organizado pelas frentes que melhor explicam o seu trabalho: empreendimentos residenciais, comerciais e loteamentos. Essa divisão ajuda o visitante a entender a aplicação do serviço em cada tipo de projeto.</p>
+        </div>
+        <div class="categories">
+          <article class="card">
+            <div class="card-media" aria-hidden="true">
+              <svg viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+                <rect width="500" height="380" fill="transparent"/>
+                <rect x="65" y="150" width="78" height="170" rx="8" fill="#d8d4cc"/>
+                <rect x="155" y="95" width="90" height="225" rx="8" fill="#e1ddd5"/>
+                <rect x="260" y="125" width="70" height="195" rx="8" fill="#d2cdc4"/>
+                <rect x="342" y="70" width="90" height="250" rx="8" fill="#e7e2d8"/>
+                <path d="M50 325H450" stroke="#5ea2ad" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>Residenciais</h3>
+              <p>Torres, condomínios e conjuntos habitacionais apresentados com ênfase em implantação, volumetria, fachada e evolução do canteiro.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-media" aria-hidden="true">
+              <svg viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+                <rect x="70" y="115" width="130" height="145" rx="10" fill="#d7d2ca"/>
+                <rect x="220" y="90" width="210" height="170" rx="12" fill="#e3ded6"/>
+                <rect x="120" y="275" width="260" height="30" rx="8" fill="#7f8d89" opacity="0.6"/>
+                <path d="M50 315H450" stroke="#5ea2ad" stroke-width="3"/>
+                <path d="M120 60l230 0" stroke="#ece7df" stroke-width="5" opacity="0.5"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>Comerciais</h3>
+              <p>Centros logísticos, galpões, edifícios corporativos e áreas de expansão com leitura clara de acesso, entorno e presença do empreendimento.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-media" aria-hidden="true">
+              <svg viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 290 210 150l85 50 155-105" stroke="#5ea2ad" stroke-width="4" fill="none"/>
+                <path d="M70 315 225 180" stroke="#d9d4cb" stroke-width="2"/>
+                <path d="M110 330 255 205" stroke="#d9d4cb" stroke-width="2"/>
+                <path d="M150 345 290 225" stroke="#d9d4cb" stroke-width="2"/>
+                <path d="M195 355 332 237" stroke="#d9d4cb" stroke-width="2"/>
+                <path d="M245 360 372 250" stroke="#d9d4cb" stroke-width="2"/>
+                <path d="M290 360 415 265" stroke="#d9d4cb" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>Loteamentos</h3>
+              <p>Captação ideal para mostrar extensão territorial, traçado viário, implantação urbana, áreas verdes e relação com o entorno.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container split">
+        <div class="section-head">
+          <p class="eyebrow">Serviços</p>
+          <h2>Imagem aérea pensada para vender, acompanhar e apresentar.</h2>
+          <p>A Altiva pode se posicionar como parceira de incorporadoras, construtoras, urbanizadoras e equipes comerciais que precisam de material visual consistente para mostrar avanço, escala e valor do projeto.</p>
+        </div>
+        <div class="panel">
+          <div class="list">
+            <div class="list-item"><strong>Filmagem de evolução de obra</strong><span>Registro periódico para acompanhar marcos visuais do empreendimento.</span></div>
+            <div class="list-item"><strong>Captação institucional e comercial</strong><span>Vídeos e imagens para apresentação, marketing e portfólio.</span></div>
+            <div class="list-item"><strong>Sobrevoo de implantação</strong><span>Leitura do terreno, acessos, vizinhança e inserção urbana.</span></div>
+            <div class="list-item"><strong>Conteúdo para lançamentos</strong><span>Material aéreo com linguagem mais premium para fortalecer percepção de valor.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo">
+      <div class="container split">
+        <div class="panel">
+          <div class="section-head" style="margin-bottom:1.5rem">
+            <p class="eyebrow">Processo</p>
+            <h2>Uma apresentação simples e profissional do seu fluxo.</h2>
+          </div>
+          <div class="list">
+            <div class="list-item"><strong>1. Briefing do projeto</strong><span>Tipo de obra, objetivo das imagens, ângulos prioritários e uso final do material.</span></div>
+            <div class="list-item"><strong>2. Captação em campo</strong><span>Operação planejada para mostrar implantação, volumetria, entorno e avanço visual.</span></div>
+            <div class="list-item"><strong>3. Seleção e edição</strong><span>Entrega organizada para apresentação comercial, portfólio ou comunicação institucional.</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="section-head" style="margin-bottom:1.5rem">
+            <p class="eyebrow">Diferencial</p>
+            <h2>Leitura de obra com olhar técnico e apresentação premium.</h2>
+          </div>
+          <p style="color:var(--color-text-muted)">Como o posicionamento da Altiva nasce conectado ao universo da construção, o texto e o visual do site podem destacar não só a beleza das imagens, mas também a utilidade delas para leitura de implantação, progresso e presença do empreendimento.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="cta">
+          <p class="eyebrow">Contato</p>
+          <h2>Vamos apresentar sua obra com mais presença visual.</h2>
+          <p>Substitua aqui por seus canais reais: WhatsApp, Instagram e e-mail. Essa área já está pronta para virar sua chamada principal de orçamento e apresentação comercial.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+            <a class="btn btn-secondary" href="https://instagram.com/altiva" target="_blank" rel="noopener noreferrer">Ver Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Altiva</strong>
+        <span>Obras Aéreas para empreendimentos residenciais, comerciais e loteamentos.</span>
+      </div>
+      <div>
+        <strong style="display:block;color:var(--color-text);margin-bottom:.4rem">Estrutura inicial</strong>
+        <span>Home, portfólio, serviços, processo e contato.</span>
+      </div>
+      <div>
+        <strong style="display:block;color:var(--color-text);margin-bottom:.4rem">Próxima etapa</strong>
+        <span>Trocar textos genéricos pelos seus dados, vídeos e projetos reais.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.querySelector('[data-theme-toggle]');
+      const root = document.documentElement;
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      function icon(mode) {
+        return mode === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+      }
+      toggle.innerHTML = icon(theme);
+      toggle.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        toggle.innerHTML = icon(theme);
+      });
+    })();
+  </script>
+</body>
+</html>
